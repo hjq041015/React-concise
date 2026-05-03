@@ -1,21 +1,13 @@
 import { Button } from "@mui/material";
 import Day from "./Day";
 import styles from "./Home.module.css";
-import { getCurrentWeather as getCurrentWeatherApi } from "../services/apiWeather";
 import { useState } from "react";
 import Welcome from "./Welcome.jsx";
+import useCurrentWeather from "../hooks/useCurrentWeather.js";
 
 function Home({ getPosition, state }) {
-  const [data, setData] = useState(null);
-  async function getCurrentWeather() {
-    const position = await getPosition();
-    const currentWeatherData = await getCurrentWeatherApi(
-      position.latitude,
-      position.longitude,
-    );
-
-    setData(currentWeatherData);
-  }
+  const { data, isMutating, getCurrentWeather } =
+    useCurrentWeather(getPosition);
 
   return (
     <section className={styles.section}>
