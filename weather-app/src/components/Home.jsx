@@ -1,24 +1,28 @@
 import { Button } from "@mui/material";
 import Day from "./Day";
-import styles from "./Home.module.css";
+import styles from "./CurrentWeather.module.css";
 import { useState } from "react";
 import Welcome from "./Welcome.jsx";
 import useCurrentWeather from "../hooks/useCurrentWeather.js";
+import CurrentWeather from "./CurrentWeather.jsx";
 
-function Home({ getPosition, state }) {
+function Home({ getPosition, state, setIsHome }) {
   const { data, isMutating, getCurrentWeather } =
     useCurrentWeather(getPosition);
 
+  if (data) {
+    return <CurrentWeather data={data} state={state} setIsHome={setIsHome} />;
+  }
+
   return (
     <section className={styles.section}>
-      {data && (
-        <Day
-          temperature={{ max: data.main.temp_max, min: data.main.temp_min }}
-          iconCode={data.weather[0].icon}
-        />
-      )}
-      {!data && <Welcome />}
-      <Button onClick={getCurrentWeather} variant="contained" size="large">
+      <Welcome isMutating={isMutating} />
+      <Button
+        disabled={isMutating}
+        onClick={getCurrentWeather}
+        variant="contained"
+        size="large"
+      >
         {state}
       </Button>
     </section>

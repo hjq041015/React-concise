@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 export default function useGeolocation() {
   const [state, setState] = useState("Get Current Weather");
+  const [position, setPosition] = useState(null);
 
   function getPosition() {
     return new Promise((resolve, reject) => {
@@ -17,6 +18,7 @@ export default function useGeolocation() {
         (position) => {
           const { latitude, longitude } = position.coords;
           resolve({ latitude, longitude });
+          setPosition({ latitude, longitude });
           setState("Get Forecast Weather");
         },
         (error) => {
@@ -29,5 +31,5 @@ export default function useGeolocation() {
     });
   }
 
-  return { getPosition, state };
+  return { getPosition, state, position };
 }
