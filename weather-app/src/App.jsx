@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Activity } from "react";
 
 function App() {
-  const { getPosition, state } = useGeolocation();
+  const { getPosition, state, position } = useGeolocation();
   const [isHome, setIsHome] = useState(true);
 
   return (
@@ -15,11 +15,7 @@ function App() {
         <Home getPosition={getPosition} state={state} setIsHome={setIsHome} />
       </Activity>
       <Activity mode={isHome ? "hidden" : "visible"}>
-        <Forecast
-          getPosition={getPosition}
-          state={state}
-          setIsHome={setIsHome}
-        />
+        <Forecast position={position} setIsHome={setIsHome} />
       </Activity>
     </Container>
   );

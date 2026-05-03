@@ -1,10 +1,13 @@
 import useSWRMutation from "swr/mutation";
-import feacher from "../utils/fetcher.js";
+import { currentWeatherFetcher } from "../utils/fetcher.js";
 export default function useCurrentWeather(getPosition) {
   const API_URL = import.meta.env.VITE_API_URL;
   const API_KEY = import.meta.env.VITE_API_KEY;
 
-  const { trigger, data, error, isMutating } = useSWRMutation(API_URL, feacher);
+  const { trigger, data, error, isMutating } = useSWRMutation(
+    API_URL,
+    currentWeatherFetcher,
+  );
 
   async function getCurrentWeather() {
     const position = await getPosition();
