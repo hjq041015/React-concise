@@ -1,9 +1,9 @@
 import { Button } from "@mui/material";
-import Day from "./Day";
+import Day from "./Day.jsx";
 import styles from "./CurrentWeather.module.css";
 import { useState } from "react";
-import Welcome from "./Welcome.jsx";
-import useCurrentWeather from "../hooks/useCurrentWeather.js";
+import Welcome from "@/ui/Welcome.jsx";
+import useCurrentWeather from "@/hooks/useCurrentWeather.js";
 import CurrentWeather from "./CurrentWeather.jsx";
 
 function Home({ getPosition, state, setIsHome }) {

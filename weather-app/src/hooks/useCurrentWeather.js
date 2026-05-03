@@ -1,5 +1,5 @@
 import useSWRMutation from "swr/mutation";
-import { currentWeatherFetcher } from "../utils/fetcher.js";
+import { currentWeatherFetcher } from "@/utils/fetcher.js";
 export default function useCurrentWeather(getPosition) {
   const API_URL = import.meta.env.VITE_API_URL;
   const API_KEY = import.meta.env.VITE_API_KEY;

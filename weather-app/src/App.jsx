@@ -1,7 +1,7 @@
-import Container from "./components/Container";
-import Forecast from "./components/Forecast";
-import Home from "./components/Home";
-import useGeolocation from "./hooks/useGeolocation.js";
+import Container from "@/ui/Container.jsx";
+import Forecast from "@/features/forecast/Forecast.jsx";
+import Home from "@/features/home/Home.jsx";
+import useGeolocation from "@/hooks/useGeolocation.js";
 import { useState } from "react";
 import { Activity } from "react";
 
